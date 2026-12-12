@@ -1,0 +1,5 @@
+MediaPipe Tasks Vision 0.10.22-rc.20250304 (JavaScript and WebAssembly)
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.22-rc.20250304
+MediaPipe Pose Landmarker Lite (float16, v1)
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+Copyright The MediaPipe Authors. Distributed under Apache License 2.0, see ../LICENSE.txt.
