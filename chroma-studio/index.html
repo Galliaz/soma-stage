@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061610">
+<meta name="description" content="CHROMA STUDIO 色彩设计工作室。穿过光谱之森，在动态光谱中取色，探索传统色与风格色板，预览海报、网站、品牌、演示与包装设计。">
+<title>光谱之森 · CHROMA STUDIO 色彩设计工作室</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="direction.css">
+<link rel="stylesheet" href="grove.css">
+<link rel="preload" as="image" href="assets/forest.webp" fetchpriority="high">
+<link rel="stylesheet" href="lakeside.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body class="atGrove">
+<dialog id="prologue" aria-label="光谱之森 · 序章">
+  <canvas aria-hidden="true"></canvas>
+  <div class="openingWord"><b>CHROMA</b><small>光谱之森</small></div>
+  <button type="button" id="skipGrove">跳过序章 <svg aria-hidden="true" viewBox="0 0 22 20" width="19" fill="none" stroke="currentColor"><path d="m2 4 8 6-8 6m7-12 8 6-8 6M20 3v14"/></svg></button>
+</dialog>
+<script src="overture.js"></script>
+<div id="scenery" aria-hidden="true"><div class="scenicPlate"></div><div class="haze"></div></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="stardust" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#home" aria-label="CHROMA STUDIO 首页"><img src="assets/mark.svg" alt=""><strong>CHROMA</strong> STUDIO</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home"><span class="navText"><span class="navEn" aria-hidden="true"><b data-echo="Index">Index</b></span><span class="navZh">首页</span></span></a><a href="#advisor"><span class="navText"><span class="navEn" aria-hidden="true"><b data-echo="Advisor">Advisor</b></span><span class="navZh">AI 配色顾问</span></span></a><a href="#lab"><span class="navText"><span class="navEn" aria-hidden="true"><b data-echo="Color Lab">Color Lab</b></span><span class="navZh">色彩实验室</span></span></a><a href="#preview"><span class="navText"><span class="navEn" aria-hidden="true"><b data-echo="Preview">Preview</b></span><span class="navZh">场景预览</span></span></a>
+      <div class="explore">
+        <button id="explore" aria-expanded="false" aria-controls="libraryNav"><span class="navText"><span class="navEn" aria-hidden="true"><b data-echo="Explore">Explore</b></span><span class="navZh">灵感探索</span></span> <i data-icon="down"></i></button>
+        <div id="libraryNav" hidden><a href="#gallery"><i data-icon="photo"></i>灵感画廊<small aria-hidden="true">Gallery</small></a><a href="#trad"><i data-icon="mount"></i>中国传统色<small aria-hidden="true">Heritage</small></a><a href="#styles"><i data-icon="layers"></i>风格图鉴<small aria-hidden="true">Atlas</small></a></div>
+      </div>
+      <a href="#process" class="mobile"><span class="navText"><span class="navEn" aria-hidden="true"><b data-echo="Journal">Journal</b></span><span class="navZh">创作过程档案</span></span></a>
+    </nav>
+    <div class="h-tools">
+      <button class="round" id="flowState" title="暂停动效" aria-label="暂停动效"><i data-icon="pause"></i></button>
+      <button class="round sound" aria-label="开启环境音乐" title="开启环境音乐" id="sound" aria-pressed="false"><span aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></button>
+      <a class="btn project" href="#projects" aria-label="我的项目"><i data-icon="folder"></i><span>我的项目</span></a>
+      <button id="menu" class="mobile round" aria-expanded="false" aria-label="展开导航" aria-controls="nav"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+<svg class="metalwork" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="leafGold" x1="0%" x2="90%" y1="0%" y2="100%">
+   <stop stop-color="#f8d179"/><stop offset=".16" stop-color="#fff1b8"/><stop offset=".31" stop-color="#b97d3f"/>
+   <stop offset=".53" stop-color="#fff0ac"/><stop offset=".62" stop-color="#c18544"/><stop offset=".86" stop-color="#f7cf78"/><stop offset="1" stop-color="#ffeba0"/>
+  </linearGradient>
+  <radialGradient id="dropGold"><stop stop-color="#fffbd8"/><stop offset=".45" stop-color="#f6ca75"/><stop offset="1" stop-color="#a06521"/></radialGradient>
+  <g id="petal" fill="url(#leafGold)" stroke="none">
+   <path d="M0 0Q-2-13 8-25Q13-13 0 0M1-2Q-19-8-19-19Q-4-18 1-2"/>
+  </g>
+  <g id="dew" stroke="url(#leafGold)" stroke-width="1.4" fill="none">
+   <path d="M0 0C0 12-10 16 0 26C10 16 0 12 0 0Z"/><path d="M0 8Q-6 19 0 22Q6 19 0 8Z" fill="url(#dropGold)" stroke="none"/>
+   <circle cy="30" r="1.8" fill="#fbe49e"/>
+  </g>
+  <g id="wreath" stroke="url(#leafGold)" fill="none">
+   <path stroke-width="1.3" d="M0 0C-35 19-60 18-93 18S-147-14-192-4M-18 7Q-43 35-94 25M-46 14Q-77-1-111 1M-75 18Q-121 31-143 11"/>
+   <path stroke-width=".8" d="M-6 2C-41 2-92 42-151 10M-41 13C-81 18-140-46-179-10"/>
+   <use href="#petal" transform="translate(-53 10) rotate(-61) scale(.55)"/><use href="#petal" transform="translate(-101 18) rotate(-57) scale(.85)"/>
+   <use href="#petal" transform="translate(-141 7) rotate(-39) scale(.72)"/><use href="#petal" transform="translate(-83 24) rotate(-107) scale(.39)"/>
+   <circle cx="-160" cy="-11" r="3"/><circle cx="-197" cy="-3" r="2" fill="#f6d587"/>
+  </g>
+  <g id="paneSide" fill="none" stroke="url(#leafGold)">
+   <path d="M200 19C164 70 60 60 57 159Q28 167 28 201L28 393Q28 438 66 459Q133 481 200 481" stroke-width="2.4"/>
+   <path d="M200 8C144 78 59 41 50 153Q20 164 20 202L20 395Q20 452 80 471Q140 490 200 491" stroke-width=".95"/>
+   <path d="M201 14C137 95 21 38 33 241C39 312 11 335 12 388Q12 457 134 476M200 33C133 74 14 77 14 195Q14 244 22 270M203 482Q75 497 49 458Q31 432 37 390" stroke-width="1.3"/>
+   <path d="M192 23Q144 44 125 78M165 35Q118 42 106 78M143 44Q113 38 80 79M132 62Q85 55 50 102C8 162 65 171 55 135C43 115 25 148 52 149M46 168Q12 184 42 227M54 452Q10 446 9 402" stroke-width="1.5"/>
+   <use href="#petal" transform="translate(155 44) rotate(-69) scale(.84)"/>
+   <use href="#petal" transform="translate(92 69) rotate(-106) scale(.72)"/>
+   <use href="#petal" transform="translate(78 70) rotate(-45) scale(.51)"/>
+   <use href="#petal" transform="translate(36 113) rotate(-84) scale(.72)"/>
+   <use href="#petal" transform="translate(29 167) rotate(-10) scale(.72)"/>
+   <use href="#petal" transform="translate(32 439) rotate(-35) scale(.87)"/>
+   <use href="#petal" transform="translate(48 453) rotate(-65) scale(.67)"/>
+   <path d="M24 170Q11 180 5 202Q24 197 24 170M104 46Q82 39 74 57Q98 55 104 46M53 456Q43 429 25 422Q38 452 53 456" fill="url(#leafGold)"/>
+   <path d="M8 208V311M17 188V248M15 452Q60 439 87 464" stroke-width=".8"/>
+   <use href="#dew" transform="translate(8 303) scale(.74)"/><use href="#dew" transform="translate(17 244) scale(.45)"/>
+   <circle cx="8" cy="211" r="2.3" fill="#ffebc0"/><circle cx="8" cy="293" r="2"/>
+   <path d="M20 339l5 12-5 15-5-15Z" fill="#865922"/><circle cx="20" cy="352" r="1.7" fill="white"/>
+  </g>
+  <clipPath id="petalPane" clipPathUnits="objectBoundingBox"><path transform="scale(.0025 .002)" d="M200 19C164 70 60 60 57 159Q28 167 28 201L28 393Q28 438 66 459Q133 481 200 481Q267 481 334 459Q372 438 372 393L372 201Q372 167 343 159C340 60 236 70 200 19Z"/></clipPath>
+  <g id="lightGate">
+   <use href="#paneSide"/><use href="#paneSide" transform="translate(400) scale(-1 1)"/>
+   <g fill="none" stroke="url(#leafGold)" stroke-width="1.5">
+    <path d="M200-27C197-6 177 0 166 13Q184 10 200 30Q216 10 234 13C223 0 203-6 200-27Z" fill="#11332b"/>
+    <path d="M200-11Q182 7 200 22Q218 7 200-11Z" fill="url(#dropGold)"/>
+    <path d="M182 24Q163-1 140 5Q151 20 182 24M218 24Q237-1 260 5Q249 20 218 24" fill="url(#leafGold)"/>
+    <path d="M188 3Q173-18 167-9Q165 0 178-1M212 3Q227-18 233-9Q235 0 222-1"/>
+    <circle cx="200" cy="5" r="3" fill="#fff7d3"/>
+    <circle cx="200" cy="-35" r="2.8"/>
+    <path d="M25 216Q25 182 61 165C55 100 126 75 164 57M375 216Q375 182 339 165C345 100 274 75 236 57" stroke-width=".8"/>
+   </g>
+  </g>
+ </defs>
+</svg>
+<main>
+  <section id="home" class="page">
+    <section id="grove" aria-label="光谱之森">
+      <div class="woodland" aria-hidden="true"><img id="tree" fetchpriority="high" src="assets/forest.webp" width="1774" height="887" alt=""></div>
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <div class="groveCopy">
+        <div class="wordmark">
+          <svg viewBox="0 0 520 250" class="twigs" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+            <defs>
+              <g id="tendril" stroke-linecap="round">
+                <path d="M0 0Q38 22 87 2Q120-12 144-42M67 9Q96 4 110-24M99-5Q120-8 145-24M64 10Q94 15 109 4M117-17Q132-34 128-55M32 10Q22 8 14-8"/>
+                <path fill="currentColor" stroke="none" d="M108-20q3-19 11-20-2 13-11 20M103 6q14-12 24-5-15 1-24 5M138-36q7-12 24-17-8 11-24 17M128-41q-8-9-5-23 8 11 5 23M128-15q12-11 20-10-7 8-20 10M80 7q14-8 18-23-15 9-18 23M29 9Q17-5 4-3q1 10 25 12"/>
+              </g>
+              <path id="flare" stroke="none" fill="currentColor" d="M0-14Q7-5 0 9Q-7-5 0-14ZM-2 6Q-13 4-14-6Q-4-3-2 6ZM2 6Q13 4 14-6Q4-3 2 6ZM0 6Q5 12 0 14Q-5 12 0 6Z"/>
+            </defs>
+            <g stroke-width=".8" opacity=".85">
+              <path d="M16 163Q-5 101 67 73Q115 56 196 56Q367 57 421 31M44 116C40-11 250 31 314 66M333 169C504 213 518 103 449 59M337 184Q446 199 479 157M495 136C514 83 414 33 366 52"/>
+              <path d="M41 163Q56 195 197 188M60 170Q89 187 116 189M179 33Q220 37 245 47" />
+            </g>
+            <use href="#tendril" transform="translate(346 184) rotate(2) scale(.99)"/>
+            <use href="#tendril" transform="translate(161 46) rotate(172) scale(.86)"/>
+            <use href="#flare" x="44" y="84"/><use href="#flare" x="467" y="71"/><use href="#flare" x="256" y="41"/>
+            <circle cx="256" cy="41" r="7.5"/><circle cx="471" cy="161" r="3"/><circle cx="140" cy="32" r="2"/>
+          </svg>
+          <h1 aria-label="光谱之森"><span>光</span><span>谱</span><span>之</span><span>森</span></h1>
+          <div lang="en" class="woodLatin">The Chromatic Forest</div>
+        </div>
+        <p>从一束光，找到你的配色。</p>
+        <div class="groveActions">
+          <a class="intoGrove" href="#advisor"><svg viewBox="0 0 34 38" width="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 35Q8 21 26 10M9 24C8 15 21 7 32 3L28 15l-6 2 4 1Q22 26 8 28ZM7 34C17 35 18 28 29 29"/><path fill="currentColor" stroke="none" d="M7 1Q8 10 13 10Q7 11 7 18Q6 11 1 10Q6 9 7 1"/></svg>开始配色<svg width="31" aria-hidden="true" viewBox="0 0 45 18" fill="currentColor"><path d="M3 12Q22 10 40 3Q34 13 3 12M23 8Q11 11 6 1Q16 1 23 8M26 11Q24 18 12 16Q14 10 26 11"/></svg></a>
+          <button id="replayGrove" type="button"><svg aria-hidden="true" viewBox="0 0 32 32" width="27" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M9 6a12 12 0 1 1-4 5M8 1l.5 6 6-.5"/><path fill="currentColor" stroke="none" d="M13 10.5 22 16l-9 5.5Z"/></svg>重播序章</button>
+        </div>
+      </div>
+      <div class="groveMap" role="group" aria-label="林间小径">
+        <svg class="thread" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" fill="none">
+          <path id="riverPath" d="M407 965C456 963 446 846 527 834S685 882 733 791S726 727 826 674S837 540 896 480S931 384 969 367" vector-effect="non-scaling-stroke"/>
+          <circle cx="969" cy="367" r="2.3" fill="#ffe5a9"/><circle cx="407" cy="965" r="2.3" fill="#ffe5a9"/>
+        </svg>
+        <button data-screen="0" class="waypoint w0">
+          <span class="sigil">
+            <svg aria-hidden="true" viewBox="0 0 72 72" width="72" stroke="currentColor" fill="none" stroke-width="1.35">
+              <g class="frame" stroke-width="1"><circle cx="36" cy="36" r="29" stroke-dasharray="1 3.55"/>
+              <path d="M36 0L67 36L36 72L5 36Z" fill="#061814" fill-opacity=".88"/><path d="M36 4 72 36 36 68 0 36Z" opacity=".65"/><circle cx="36" cy="36" r="25"/></g>
+              <g class="etch"><path d="M28 23 51 35 28 47Z" fill="currentColor"/><circle cx="36" cy="35" r="20"/><path d="m36 10 3 5-3 5-3-5ZM36 50l3 5-3 5-3-5Z"/></g>
+              <path fill="#ffefc7" stroke="none" d="M36-7 38 2 43 4 38 5 36 12 34 5 29 4 34 2Z"/>
+            </svg>
+          </span>
+          <span class="forestCaption">光影放映<i lang="en">Cinema</i></span>
+        </button>
+        <a href="#styles" class="waypoint w1">
+          <span class="sigil">
+            <svg aria-hidden="true" viewBox="0 0 72 72" width="72" stroke="currentColor" fill="none" stroke-width="1.35">
+              <g class="frame" stroke-width="1"><circle cx="36" cy="36" r="29" stroke-dasharray="1 3.55"/>
+              <path d="M36 0L67 36L36 72L5 36Z" fill="#061814" fill-opacity=".88"/><path d="M36 4 72 36 36 68 0 36Z" opacity=".65"/><circle cx="36" cy="36" r="25"/></g>
+              <g class="etch"><path d="M12 21Q25 20 36 29Q46 20 60 21L56 48Q45 46 36 52Q27 46 16 48ZM36 29V52M18 17Q26 16 36 24Q46 16 54 17M18 28Q28 29 32 34M20 35Q24 34 31 40M40 34Q47 29 54 28M41 40Q48 35 52 35"/><path fill="currentColor" d="m36 8 2 6 4 1-4 1-2 5-2-5-4-1 4-1Z"/></g>
+              <path fill="#ffefc7" stroke="none" d="M36-7 38 2 43 4 38 5 36 12 34 5 29 4 34 2Z"/>
+            </svg>
+          </span>
+          <span class="forestCaption">风格图鉴<i lang="en">Atlas</i></span>
+        </a>
+        <a href="#lab" class="waypoint w2">
+          <span class="sigil">
+            <svg aria-hidden="true" viewBox="0 0 72 72" width="72" stroke="currentColor" fill="none" stroke-width="1.35">
+              <g class="frame" stroke-width="1"><circle cx="36" cy="36" r="29" stroke-dasharray="1 3.55"/>
+              <path d="M36 0L67 36L36 72L5 36Z" fill="#061814" fill-opacity=".88"/><path d="M36 4 72 36 36 68 0 36Z" opacity=".65"/><circle cx="36" cy="36" r="25"/></g>
+              <g class="etch"><circle cx="36" cy="35" r="20"/><path d="M36 15C55 32 52 40 36 55C20 40 17 32 36 15ZM16 35Q36 15 56 35Q36 55 16 35ZM36 10V60M10 35H62"/><path fill="currentColor" d="M36 22 42 35 36 48 30 35Z"/></g>
+              <path fill="#ffefc7" stroke="none" d="M36-7 38 2 43 4 38 5 36 12 34 5 29 4 34 2Z"/>
+            </svg>
+          </span>
+          <span class="forestCaption">色彩实验室<i lang="en">Color Lab</i></span>
+        </a>
+      </div>
+      <button id="forestPalette" aria-label="查看林间色板">
+        <span class="gemstones" aria-hidden="true"><b style="--tone:#133435"></b><b style="--tone:#387466"></b><b style="--tone:#F3E5C6"></b><b style="--tone:#E89D48"></b><b style="--tone:#BB3923"></b></span><span>林间色板</span>
+        <svg viewBox="0 0 14 14" width="14" aria-hidden="true" stroke="currentColor" fill="none"><path d="M7 1Q18 7 7 13Q-4 7 7 1ZM7 1v12M1 7h12"/></svg>
+      </button>
+      <a href="#stage" class="beyond"><span>探索光谱</span><svg aria-hidden="true" viewBox="0 0 50 30" width="39" stroke="currentColor" fill="none"><path d="M25 0v25M12 2Q19 4 25 21Q30 5 38 2Q36 16 25 21Q13 18 12 2M25 2q7 8 0 18-7-10 0-18"/><path d="M25 22q5 4 0 7-5-3 0-7" fill="currentColor"/></svg></a>
+    </section>
+    <div class="stage" id="stage" role="region" aria-label="动态光谱">
+      <div class="forestScene" aria-hidden="true">
+        <img src="assets/dusk.webp" width="1774" height="887" decoding="async" alt="">
+        <canvas class="lakeDust"></canvas>
+      </div>
+      <div class="fields" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas class="layer" id="cosmos" aria-hidden="true"></canvas>
+      <canvas class="layer" id="cloud" aria-hidden="true"></canvas>
+      <div class="wrap hero"><div class="showTitle"><img src="assets/mark.svg" alt=""><b>CHROMA</b> STUDIO</div>
+        <div class="showKeys" aria-hidden="true"><span><kbd>←</kbd> <kbd>→</kbd> 切换光谱</span><span><kbd>P</kbd> 切换形态</span><span><kbd>Esc</kbd> 退出</span></div>
+        <div class="lead">
+          <div class="riverTitle"><svg aria-hidden="true" width="38" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="32" cy="32" r="21"/><path d="M32 1Q30 19 4 32Q30 45 32 63Q34 45 60 32Q34 19 32 1Z"/><ellipse cx="32" cy="32" rx="34" ry="11" transform="rotate(-39 32 32)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg><i lang="en">The Living Spectrum</i></div>
+          <h1 aria-label="让色彩自由流动" aria-level="2"><span class="firstLine" aria-hidden="true"><span class="typeCell">让</span><em><span class="typeCell">色</span><span class="typeCell">彩</span></em></span><span class="secondLine" aria-hidden="true"><span class="typeCell">自</span><span class="typeCell">由</span><span class="typeCell">流</span><span class="typeCell">动</span><i></i></span></h1>
+          <p>轻触光环，拾取一抹颜色。<br>也可以写下灵感，生成一组配色。</p>
+          <div class="row heroActions">
+            <a class="intoGrove" href="#advisor"><svg viewBox="0 0 34 38" width="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 35Q8 21 26 10M9 24C8 15 21 7 32 3L28 15l-6 2 4 1Q22 26 8 28ZM7 34C17 35 18 28 29 29"/><path fill="currentColor" stroke="none" d="M7 1Q8 10 13 10Q7 11 7 18Q6 11 1 10Q6 9 7 1"/></svg>AI 配色<svg width="31" aria-hidden="true" viewBox="0 0 45 18" fill="currentColor"><path d="M3 12Q22 10 40 3Q34 13 3 12M23 8Q11 11 6 1Q16 1 23 8M26 11Q24 18 12 16Q14 10 26 11"/></svg></a>
+            <a href="#lab" class="lightLab"><i data-icon="sliders"></i>色彩实验室</a>
+          </div>
+        </div>
+        <div class="art" id="art">
+          <div class="optical" aria-hidden="true">
+            <svg class="astrolabe" aria-hidden="true" viewBox="0 0 600 600" fill="none" stroke="url(#leafGold)">
+            <circle cx="300" cy="300" r="278" stroke-width="1.3"/>
+            <circle cx="300" cy="300" r="272" stroke-dasharray="1 9.68" stroke-width="4"/>
+            <circle cx="300" cy="300" r="293" stroke-width=".75" stroke-dasharray="444 16.25"/>
+            <ellipse cx="300" cy="300" rx="357" ry="138" transform="rotate(-25 300 300)"/>
+            <ellipse cx="300" cy="300" rx="326" ry="127" transform="rotate(36 300 300)" stroke-width=".58"/>
+            <g class="orbChase"><g transform="rotate(0 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(45 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(90 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(135 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(180 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(225 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(270 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g><g transform="rotate(315 300 300)"><path d="M300 10l6 12-6 12-6-12Z" fill="#332611"/><circle cx="300" cy="22" r="3" fill="#ffe6a9"/></g></g>
+            <use href="#wreath" transform="translate(300 20) rotate(-12) scale(.83)"/>
+            <use href="#wreath" transform="translate(300 20) scale(-1 1) rotate(-12) scale(.83)"/>
+            <use href="#dew" x="300" y="-4"/>
+          </svg><div class="orbitScale"></div>
+            <div class="orbitFine"></div>
+            <i class="cross ne"></i><i class="cross nw"></i><i class="cross se"></i><i class="cross sw"></i>
+          </div>
+          <canvas id="ribbonPool" aria-hidden="true" width="480" height="108"></canvas>
+          <div id="piece">
+            <img id="still" src="assets/prism0.webp" fetchpriority="low" alt="青蓝、紫红和橙金交织的三维光谱丝带">
+            <video playsinline muted loop preload="none" id="film" hidden></video>
+            <canvas id="prism" aria-label="可拖动旋转的动态光谱，点击表面取色" tabindex="0"></canvas>
+          </div>
+          <canvas id="matter" aria-hidden="true"></canvas><div id="pins"></div>
+          <div id="dragHint"></div>
+        </div>
+        <div class="heroFoot">
+          <a href="#gallery" class="scroll"><i></i><span>灵感画廊</span></a>
+          <div class="sceneActions">
+            <button class="dustButton" id="dissolve" type="button" aria-pressed="false" title="在粒子与丝带间切换">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="4" cy="4" r="1"/><circle cx="12" cy="4" r="1.4"/><circle cx="20" cy="4" r="1"/><circle cx="5" cy="12" r="1.55"/><circle cx="12" cy="12" r="2.45"/><circle cx="19" cy="12" r="1.55"/><circle cx="4" cy="20" r="1"/><circle cx="12" cy="20" r="1.4"/><circle cx="20" cy="20" r="1"/></svg><span>粒子化</span>
+            </button>
+            <button id="theatre" class="dustButton" title="沉浸演示"><i data-icon="expand"></i><span>沉浸演示</span></button>
+          </div>
+          <div class="artTools">
+            <button id="artInfo" title="查看整套配色"><span id="artSwatch"></span><span class="artCaption"><b id="artTitle"></b><small id="artEnglish" aria-hidden="true">SPECTRAL FLOW</small></span></button>
+            <div class="switch">
+              <button id="prev" class="round" aria-label="上一组光谱"><i data-icon="left"></i></button>
+              <span id="index" aria-live="polite"></span>
+              <button id="next" class="round" aria-label="下一组光谱"><i data-icon="right"></i></button>
+              <button id="pause" class="round" aria-label="暂停动画"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside id="chapters" aria-label="首页章节">
+      <a href="#home" aria-label="光谱之森"><span>光谱之森</span></a><a href="#stage" aria-label="动态光谱"><span>动态光谱</span></a><a href="#gallery" aria-label="灵感画廊"><span>灵感画廊</span></a>
+      <a href="#heritage" aria-label="山水之间"><span>山水之间</span></a><a href="#briefs" aria-label="从灵感开始"><span>从灵感开始</span></a>
+    </aside>
+    <section id="gallery" aria-label="灵感画廊">
+      <div class="forestScene" aria-hidden="true">
+        <img src="assets/lake.webp" width="1774" height="887" decoding="async" alt="">
+        <canvas class="lakeDust"></canvas>
+      </div>
+      <div class="lakeHeading">
+        <div><svg class="bough west" aria-hidden="true" viewBox="-204 -28 210 70"><use href="#wreath" transform="rotate(-2)"/></svg><h2>灵感画廊</h2><svg class="bough east" aria-hidden="true" viewBox="-204 -28 210 70"><use href="#wreath" transform="rotate(-2)"/></svg></div>
+        <i lang="en">Gallery of Light</i>
+      </div>
+      <div id="mirrors" aria-label="灵感作品" role="group"></div>
+      <div class="lakeActions">
+        <button id="shuffle"><i data-icon="refresh"></i>换一组</button>
+        <button class="intoGrove" data-screen="start"><i data-icon="play"></i>光影放映</button>
+        <a href="#styles"><i data-icon="layers"></i>全部色板</a>
+      </div>
+      <div class="lakeNotice" role="status"></div>
+    </section>
+    <section class="wrap editorial" id="heritage">
+      <div class="heritage"><div class="mountImage"></div>
+        <div class="kicker" lang="en">Chinese Colors</div><canvas id="fireflies" aria-hidden="true"></canvas>
+        <h2>山水之间，<br>自有青绿。</h2>
+        <a class="btn white" href="#trad"><i data-icon="mount"></i>探索中国传统色</a>
+        <div id="mountainColors"></div>
+      </div>
+    </section>
+    <section class="wrap quick" id="briefs">
+      <div class="lastGrove" aria-hidden="true"><img alt="" loading="lazy" src="assets/hart.webp"></div>
+      <div class="sectionHead"><div><h2>从灵感开始</h2><span class="label">Design Briefs</span></div></div>
+      <div class="prompts" id="quick"></div>
+    </section>
+  </section>
+
+  <section class="page inner wrap" id="advisor" hidden>
+    <div class="intro"><div><div class="eyebrow">Color Advisor</div><h1>AI 配色顾问</h1><p>描述设计主题和想传递的情绪，生成一套可以继续调整的五色色板。</p></div></div>
+    <div class="columns advisorGrid">
+      <div class="panel chat">
+        <div id="messages" aria-live="polite">
+          <div class="welcome"><div class="auroraMark"><canvas class="brush" data-brush="aurora" aria-hidden="true"></canvas><img src="assets/mark.svg" alt=""></div><h2>你想为怎样的作品配色？</h2><p>可以从一种颜色、一段记忆，或一条灵感提示开始。</p></div>
+        </div>
+        <form id="talk">
+          <textarea aria-label="配色需求" id="prompt" maxlength="1500" rows="3" placeholder="例如，设计一张以深绿为主色的新中式茶文化海报，清雅、克制……"></textarea>
+          <div class="row between"><small>本地关键词匹配 · 未接入在线大模型</small><button class="btn"><i data-icon="spark"></i>生成配色</button></div>
+        </form>
+      </div>
+      <div class="stack"><div class="panel"><h2>灵感提示</h2><div id="examples"></div></div>
+      <div class="panel"><h2>设计偏好</h2><label for="medium">应用场景</label><select id="medium"><option value="poster">海报</option><option value="web">网页</option><option value="brand">品牌</option><option value="pack">包装</option><option value="fashion">服装搭配</option><option value="slide">演示文稿</option></select><label for="avoid">希望避免</label><input id="avoid" placeholder="高饱和、沉闷、红色…" maxlength="120"></div></div>
+    </div>
+  </section>
+
+  <section class="page inner wrap" id="lab" hidden>
+    <div class="intro"><div><div class="eyebrow">Color Lab</div><h1>色彩实验室</h1><p>拖动色轮或滑块微调单色，切换配色关系重组色板。</p></div>
+    <div class="row"><button class="btn outline" id="random"><i data-icon="shuffle"></i>随机配色</button><button class="btn" data-save><i data-icon="heart"></i>收藏方案</button></div></div>
+    <div class="columns labGrid">
+      <div class="panel control">
+        <h2>颜色控制台</h2>
+        <div id="wheel" aria-label="选择色相和饱和度"><i id="wheelDot"></i></div>
+        <div class="row"><input type="color" id="picker" aria-label="选择颜色"><input id="hex" aria-label="HEX 色号" maxlength="7" spellcheck="false"><button class="round" id="copyHex" title="复制当前色号" aria-label="复制当前色号"><i data-icon="copy"></i></button></div>
+        <div id="ranges"></div>
+        <h3>配色关系</h3>
+        <div id="schemes" class="tabs"></div>
+        <h3>常用颜色</h3><div id="quickColors"></div>
+      </div>
+      <div class="stack">
+        <div class="panel">
+          <div class="row between"><h2 id="schemeName">当前色板</h2><button class="txt" id="copyCSS"><i data-icon="code"></i>复制 CSS</button></div>
+          <div id="labSample"><canvas class="brush" data-brush="lab" aria-hidden="true"></canvas></div>
+          <div id="chosen"></div>
+          <div class="row between"><button id="score" class="txt"><i data-icon="chart"></i>五维和谐度分析</button><a href="#preview" class="btn"><i data-icon="layout"></i>场景预览</a></div>
+          <div id="analysis" hidden></div>
+        </div>
+        <section class="panel"><h2>方案对照</h2><div class="compare"><div><h3>当前方案</h3><div id="compareA"></div></div><div><h3>最近收藏</h3><div id="compareB"></div></div></div></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="page inner wrap" id="preview" hidden>
+    <div class="intro"><div><div class="eyebrow">Live Preview</div><h1>场景预览</h1></div><div class="row"><a class="btn outline" href="#lab"><i data-icon="sliders"></i>调整配色</a><button class="btn" data-save><i data-icon="heart"></i>收藏方案</button></div></div>
+    <div class="sceneHead row between"><div class="tabs" id="media"></div><div id="activeStrip"></div></div>
+    <div class="canvas" id="scene"></div>
+    <div class="row between sceneFoot"><p id="caption"></p><div class="row"><button id="freeze" class="txt" hidden></button><button id="saveFrame" class="txt" hidden><i data-icon="save"></i>保存画面</button><button id="full" class="txt"><i data-icon="expand"></i>沉浸预览</button></div></div>
+  </section>
+  <section class="page inner wrap" id="trad" hidden>
+    <div class="intro"><div><div class="eyebrow">Chinese Colors</div><h1>中国传统色</h1><p>从山水、花木、器物与时令里取色。点开色卡，查看色值与配色建议。</p></div></div>
+    <div class="tabs" id="groups"></div>
+    <div id="traditional"></div>
+  </section>
+  <section class="page inner wrap" id="styles" hidden>
+    <div class="intro"><div><div class="eyebrow">Color Atlas</div><h1>风格图鉴</h1><p>从影像与图案中，选一组配色用于创作。</p></div><button class="btn outline" data-screen="0"><i data-icon="play"></i>光影放映</button></div>
+    <div id="styleTabs" class="tabs"></div>
+    <div id="styleGrid" class="galleryGrid"></div>
+  </section>
+  <section class="page inner wrap" id="projects" hidden>
+    <div class="intro"><div><div class="eyebrow">My Collection</div><h1>我的项目</h1><p>数据保存在当前浏览器。换设备前，请导出项目备份。</p></div>
+    <div class="row"><button class="btn outline" id="import"><i data-icon="folder"></i>导入项目</button><input type="file" id="file" accept=".json,application/json" hidden><button class="btn" id="export"><i data-icon="save"></i>导出项目</button></div></div>
+    <div class="sectionHead"><h2 id="total"></h2><a class="txt" href="#process"><i data-icon="note"></i>创作过程档案<span id="logCount"></span></a></div>
+    <div id="collection"></div>
+  </section>
+  <section class="page inner wrap" id="process" hidden>
+    <div class="intro"><div><div class="eyebrow">Design Journal</div><h1>创作过程档案</h1><p id="draftState">记录设计思路、人机分工和每次修改的依据。草稿自动保存在当前浏览器。</p></div><button class="btn" id="exportDocs"><i data-icon="save"></i>导出过程记录</button></div>
+    <div class="inkRibbon"><canvas class="brush" data-brush="paper" aria-hidden="true"></canvas></div><div id="records">
+<div class="grid g2">
+   <div class="report-box"><h3>A. 作品简介与设计思想</h3><label for="docTitle">项目名称</label><input class="field" id="docTitle" value="CHROMA STUDIO · AI 色彩设计工作室"><label for="docGoal">核心目标</label><textarea class="field" id="docGoal">构建一个集色彩知识学习、配色方案生成、场景预览与创作记录于一体的交互式色彩设计工作空间。</textarea><label for="docIdea">设计思想</label><textarea class="field" id="docIdea">让色彩在丝带、粒子与光波之间切换。观众可以从动态光谱中取色，再把色板应用到海报、网页和包装等设计里。</textarea></div>
+   <div class="report-box"><h3>B. 人与 AI 的贡献划分</h3><label for="docHuman">小组完成的工作与决策</label><textarea class="field" id="docHuman" placeholder="如：选题、需求分析、风格选择、功能取舍、测试验收、最终审美判断……"></textarea><label for="docAI">AI 辅助完成的工作</label><textarea class="field" id="docAI" placeholder="如：代码初稿、配色算法建议、界面文案草拟、调试建议……请按实际情况填写。"></textarea><label for="docBasis">划分依据</label><textarea class="field" id="docBasis" placeholder="说明哪些决策由小组确认，哪些内容由 AI 提供初稿并经人工修改。"></textarea></div>
+   <div class="report-box"><h3>C. AI 工具使用复盘</h3><label for="docProblem">遇到的主要困难</label><textarea class="field" id="docProblem" placeholder="记录需求描述不清、页面布局、交互逻辑、代码错误等真实问题。"></textarea><label for="docSolution">有效解决方法</label><textarea class="field" id="docSolution" placeholder="记录如何拆分任务、补充约束、逐轮测试与修正。"></textarea><label for="docLimit">实用性与局限性</label><textarea class="field" id="docLimit" placeholder="如：AI 提高原型开发效率，但生成代码仍需人工检查；规则型配色不等于大模型理解。"></textarea></div>
+   <div class="report-box"><h3>D. Prompt 与迭代记录</h3><label for="docPrompt">本轮 Prompt</label><textarea class="field" id="docPrompt" placeholder="粘贴本轮真实使用的完整提示词。"></textarea><label for="docChange">本轮调整与原因</label><textarea class="field" id="docChange" placeholder="具体调整了什么？为什么调整？"></textarea><label for="docResult">人工验收结果</label><textarea class="field" id="docResult" placeholder="记录测试结果、发现的问题、是否采纳及下一轮方向。"></textarea><button class="btn small" id="addLog" style="margin-top:10px">保存本轮记录</button></div>
+  </div>
+  
+    </div>
+    <div class="sectionHead"><h2>迭代时间线</h2></div><div id="logs"></div>
+    <p class="notice">课程汇报时，请另存真实的中间截图，配合每轮提示词、修改原因、调整方向和前后对比使用。</p>
+  </section>
+</main>
+<footer><div class="wrap row between"><a class="brand" href="#home"><img src="assets/mark.svg" alt=""><strong>CHROMA</strong> STUDIO</a>
+ <button id="toTop" aria-label="回到顶部" title="回到顶部"><svg aria-hidden="true" viewBox="-150 -33 300 66" fill="none" stroke="url(#leafGold)"><use href="#wreath" transform="translate(-23 -4) scale(.6)"/><use href="#wreath" transform="translate(23 -4) scale(-.6 .6)"/><path d="M0-22 22 0 0 22-22 0Z M0-16 16 0 0 16-16 0Z"/><path d="M-7 3 0-5 7 3" stroke-width="2"/></svg></button>
+ <div class="row"><a href="#styles">风格图鉴</a><a href="#trad">中国传统色</a><a href="#process">创作过程档案</a></div></div></footer>
+<dialog id="screening" aria-label="光影放映">
+  <div class="filmFrame"></div>
+  <div class="filmWash"></div>
+  <div class="filmBar">
+    <div class="filmMark"><img src="assets/mark.svg" alt=""><strong>CHROMA</strong> STUDIO</div>
+    <div class="projectionTools">
+      <button id="cleanView" class="round" aria-label="纯画面" title="纯画面 · H"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.15"/></svg></button>
+      <button id="fitFrame" class="round" aria-label="查看完整画幅" title="查看完整画幅"><i data-icon="expand"></i></button>
+      <button id="screenExit" class="round" aria-label="退出放映" title="退出放映"><i data-icon="close"></i></button>
+    </div>
+  </div>
+  <div class="filmBase">
+    <div class="filmInfo"><div class="filmText"></div><div class="filmInks"></div></div>
+    <div class="transport">
+      <button id="screenBack" class="round" aria-label="上一幅"><i data-icon="left"></i></button>
+      <button id="screenPlay" class="round" aria-label="暂停放映"><i data-icon="pause"></i></button>
+      <button id="screenNext" class="round" aria-label="下一幅"><i data-icon="right"></i></button>
+    </div>
+  </div>
+  <div id="reel"></div>
+  <button id="restoreFilm" aria-label="恢复放映控件" hidden><span>轻点画面恢复控件</span></button>
+</dialog>
+<dialog id="modal"><button class="round close" id="close" aria-label="关闭"><i data-icon="close"></i></button><div id="detail"></div></dialog>
+<div id="shutter" aria-hidden="true">
+    <div class="curtain"><div class="sheetLines"></div>
+      <svg aria-hidden="true" class="votive" viewBox="0 0 600 600" fill="none" stroke="url(#leafGold)">
+        <circle cx="300" cy="300" r="246" stroke-dasharray="1 7" stroke-width="5"/>
+        <circle cx="300" cy="300" r="255"/><circle cx="300" cy="300" r="213" stroke-dasharray="25 16 3 5"/>
+        <ellipse rx="232" ry="140" cx="300" cy="300" transform="rotate(46 300 300)" opacity=".5"/>
+        <ellipse rx="232" ry="140" cx="300" cy="300" transform="rotate(-46 300 300)" opacity=".5"/>
+        <use href="#wreath" transform="translate(300 84) rotate(-15) scale(.8)"/>
+        <use href="#wreath" transform="translate(300 84) scale(-1 1) rotate(-15) scale(.8)"/>
+        <use href="#dew" transform="translate(300 60) scale(2.5)"/>
+        <use href="#wreath" transform="translate(300 516) rotate(165) scale(.8)"/>
+        <use href="#wreath" transform="translate(300 516) scale(-1 1) rotate(165) scale(.8)"/>
+        <use href="#dew" transform="translate(300 446) scale(2.5)"/>
+      </svg>
+    </div><div class="gateRim"></div>
+    <div class="slip"><b lang="en"></b><strong></strong></div>
+</div>
+<div id="toast" role="status"></div>
+<script src="color.js"></script>
+<script src="tide.js"></script>
+<script src="artwork.js"></script>
+<script src="atlas.js"></script>
+<script src="direction.js"></script>
+<script src="studio.js"></script>
+<script src="prism.js"></script>
+<script src="particles.js"></script>
+<script src="optics.js"></script>
+<script src="folio.js"></script>
+<script src="grove.js"></script>
+<script src="lakeside.js"></script>
+</body>
+</html>

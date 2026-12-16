@@ -1,0 +1,288 @@
+/* 光谱之森 · Copper and ivory */
+@font-face{font-family:Poem;src:url(assets/Poem.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Leaf;src:url(assets/Leaf.woff) format("woff");font-style:italic;font-display:swap}
+@font-face{font-family:Forest;src:url(assets/Forest.woff) format("woff");font-weight:700;font-display:swap}
+:root{
+ --wood:Forest,StudioSong,"Songti SC",SimSun,serif;
+ --gild:Poem,Georgia,serif;--copper:#e8c890;--ivory:#fff3d8;
+ --signal:#edcb8a;--paper:#061110;--ink:#faf7eb;--line:#cbd8bf32;
+ --thin:#d7e3cb52;--second:#c1cdc8;--surface:#101c1c;--control:#081311;
+}
+body:before{background:radial-gradient(ellipse 83% 85% at 50% -20%,#213d387d,transparent 83%),linear-gradient(124deg,#0c1816,#061110 50%,#101c1c)}
+::selection{background:#ffe2a2;color:#0d1914}
+header{background:#071412f2;border-bottom-color:#e5d4ad2e;transition:background-color .5s,border-color .45s}
+body[data-page=home].atGrove:not(.cinema) header{background:linear-gradient(#030905d1,#0a13116e 57%,transparent);border-color:transparent;backdrop-filter:none;text-shadow:0 2px 6px #06110f}
+.head .brand,footer a.brand,.filmMark,.cinema .showTitle{color:var(--ivory);font-family:var(--gild);font-weight:700;letter-spacing:.065em}
+.head .brand{font-size:clamp(1.23rem,1.55vw,2.1rem)}
+.brand img,.filmMark img,.showTitle img{animation:none;filter:drop-shadow(0 0 6px #fac56f46);width:2.15em}
+.head .brand strong{margin-right:.3em}
+nav>a,.explore>button,.h-tools .round,#flowState{color:#fff9eb}
+.navText{flex-direction:column-reverse;align-items:center;gap:1px}
+.navZh,.h-tools .btn.project{font:700 clamp(.91rem,1.08vw,1.22rem)/1.36 var(--wood);letter-spacing:.1em}
+.navEn,#libraryNav small{font:italic 400 clamp(.96rem,1.04vw,1.3rem)/1.16 Leaf,serif;text-transform:none;letter-spacing:.05em;color:#efdaae}
+nav>a:after,.explore>button:after{background:linear-gradient(90deg,transparent,#ecbc6f 50%,transparent);height:1px;bottom:9%;top:auto}
+#libraryNav,#nav.open{background:#0a1816f7}
+.h-tools .btn.project{background:#06151380;color:var(--ivory);clip-path:none;border:1px solid #e6ce959e;font-size:.9rem}
+.h-tools .btn.project:hover{background:#f5e2b9;color:#071411;text-shadow:none}
+#home .sectionHead h2,#home .quick .sectionHead h2,.intro h1,#trad .intro h1,.filmText h2,.lead h1,#modal h2{font-family:var(--wood);font-weight:700;letter-spacing:.035em}
+.lead h1{letter-spacing:-.035em}
+#home .sectionHead .label,#home .quick .sectionHead .label,.intro .eyebrow,.filmEn,.slip b,.intro:not(#trad .intro):after{font-family:var(--gild);font-weight:700;color:var(--copper);text-transform:none}
+.intro:not(#trad .intro):after{color:transparent;-webkit-text-stroke:1px #dec7882a}
+#home .sectionHead .label,#home .quick .sectionHead .label{font-family:Leaf,serif;font-weight:400;font-style:italic;letter-spacing:.03em}
+#home .sectionHead .projection,.intro p{color:#e2e5d9}
+.intro{border-color:#c5bc8e47}
+.question{background:#233d35}
+#talk:focus-within,.field:focus,select:focus{box-shadow:0 0 0 1px #ece5a834}
+.curtain{background:radial-gradient(ellipse at center,#284539,#071413 42%,#020a09);border-inline:2px solid var(--copper);box-shadow:0 0 0 9px #091613c9,0 0 0 10px #dec99197,0 0 70px #07120fde}
+.curtain:before,.curtain:after{width:2px;background:linear-gradient(transparent,#e1b266,#9d3b26,transparent)}
+.sheetLines{background:repeating-radial-gradient(circle closest-side,#dfceb724 0 1px,transparent 1px 42%,#dfceb714 42% calc(42% + 1px),transparent 0 44%)}
+.sheetLines:after{background:url(assets/mark.svg) center / min(84vh,72vw) auto no-repeat;opacity:.15;mask-image:none;transform:skew(12deg)}
+.slip{flex-direction:column-reverse;gap:4px}
+.slip:before{display:none}
+.slip strong{color:#f7e9cf;font-family:var(--wood);font-size:clamp(2rem,4vw,5rem)}
+.slip b{font:italic 400 clamp(1.75rem,3vw,4rem)/1 Leaf,serif;letter-spacing:.08em}
+.forestDetail{width:100%;height:100%;object-fit:cover;animation:lakePan 16s ease-in-out infinite alternate}
+@keyframes lakePan{to{transform:scale(1.12);transform-origin:70% 40%}}
+.atGrove #chapters{display:none}
+.atGrove #stardust{opacity:.36}
+.atGrove #dust{opacity:0}
+#grove{
+ --left:max(6.3vw,calc(50vw - 890px));
+ position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:590px;
+ margin-top:calc(-1 * var(--h));background:#051410;color:var(--ivory);user-select:none;
+}
+.woodland,.woodland:after,.woodland:before,#tree,#embers,.groveMap,.thread{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+.woodland{overflow:hidden}
+#tree{object-fit:cover;object-position:36% 49%;transform-origin:65% 54%}
+.woodland:after,.woodland:before{content:"";z-index:1}
+.woodland:before{background:linear-gradient(90deg,#0413129c,transparent 60%),radial-gradient(ellipse 43% 48% at 17% 48%,#021513ba,transparent 78%);mix-blend-mode:multiply}
+.woodland:after{
+ background:linear-gradient(0deg,#061110 0%,#051510b8 4%,#05131020 26%,transparent 43%,transparent 82%,#040d0bcc),
+ radial-gradient(ellipse 78% 76% at 58% 42%,transparent 40%,#000e0c42 72%,#020b09b8),
+ linear-gradient(90deg,#01110f4d,transparent 57%,transparent 76%,#00120e63)
+}
+#embers{z-index:1}
+.groveCopy{position:absolute;z-index:2;left:var(--left);top:48.5%;translate:0 -50%;width:max-content;color:#fff5d7}
+.wordmark{font-size:min(8.7vw,15svh);position:relative;margin-left:-.076em;padding:.21em 0 .05em;width:max-content;isolation:isolate}
+.groveCopy h1{font:700 1em/1.22 var(--wood);letter-spacing:-.08em;white-space:nowrap;display:flex;align-items:baseline;filter:drop-shadow(0 3px 6px #0007);padding-right:.08em}
+.groveCopy h1 span{display:block;position:relative;background:linear-gradient(119deg,#f7d589,#fffbe6 41%,#fffbed 64%,#dec386);background-clip:text;color:transparent;transform-origin:center 70%}
+.groveCopy h1 span:first-child{font-size:1.11em;transform:scaleX(.96);top:.02em}
+.groveCopy h1 span:nth-child(2){font-size:.91em;top:-.09em}
+.groveCopy h1 span:nth-child(3){font-size:.72em;top:.02em;rotate:-7deg;letter-spacing:-.12em;margin-left:0}
+.groveCopy h1 span:nth-child(4){font-size:1.14em;rotate:3deg;top:.045em}
+.twigs{position:absolute;pointer-events:none;width:126%;height:auto;left:-13%;top:-4%;z-index:-1;color:#f9d18d;overflow:visible;filter:drop-shadow(1px 2px 3px #371703)}
+.woodLatin{font:italic 400 .304em/1.13 Leaf,serif;color:#fad99b;letter-spacing:.044em;text-align:center;position:relative;transform:translate(-.28em,.12em) rotate(-2deg);text-shadow:0 2px 9px #071513}
+.groveCopy p{font:400 clamp(.98rem,1.35vw,1.7rem)/1.6 var(--song);letter-spacing:.195em;color:var(--ivory);text-shadow:0 2px 6px #061614;margin:clamp(24px,4vh,56px) 0 0 .34em}
+.groveActions{margin:clamp(23px,4.9vh,64px) 0 0 -.4em;display:flex;align-items:center;gap:clamp(18px,1.88vw,48px)}
+.intoGrove,#replayGrove{display:flex;align-items:center;justify-content:center;font:700 clamp(1.06rem,1.33vw,1.5rem)/1 var(--wood);letter-spacing:.16em;color:#fff8df;position:relative;gap:13px;transition:color .4s,filter .42s,transform .5s var(--swoop)}
+.intoGrove{padding:0 1.5em;height:3.45em;isolation:isolate;text-shadow:0 1px 4px #581806}
+.intoGrove:before,.intoGrove:after{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(105deg,#8c291bd9,#bc4227 28%,#a02712 70%,#9c3516ba);clip-path:polygon(4% 8%,0 6%,28% 4%,18% 0,75% 5%,98% 0,95% 7%,100% 10%,98% 23%,100% 28%,97% 51%,98% 58%,96% 71%,98% 86%,88% 89%,99% 93%,66% 94%,74% 96%,16% 96%,3% 100%,7% 95%,0 94%,4% 85%,1% 76%,5% 51%,3% 48%,5% 42%,2% 40%,5% 24%,1% 15%)}
+.intoGrove:after{background:transparent;inset:10% 4%;clip-path:none;border-block:1px solid #fdce8891;box-shadow:0 -3px 0 -2px #3a130b}
+.intoGrove svg{color:#ffe0a5;transition:transform .5s}
+.intoGrove:hover{filter:brightness(1.22) drop-shadow(0 0 11px #f2531780);transform:translateY(-2px)}
+.intoGrove:hover svg:last-child{transform:translateX(5px)}
+#replayGrove{gap:7px;letter-spacing:.08em;font-size:clamp(.89rem,1.08vw,1.32rem);text-shadow:0 2px 4px #000;height:44px}
+#replayGrove svg{color:#e7cc94;transition:transform .7s var(--swoop)}
+#replayGrove:hover svg{transform:rotate(-360deg)}
+#replayGrove:hover,#forestPalette:hover,.beyond:hover{color:#ffcf7f}
+.groveMap{z-index:3}
+.thread{opacity:.83;overflow:visible;filter:drop-shadow(0 1px 2px #071914)}
+.thread path{stroke:#fff0bc;stroke-dasharray:1.5 6;stroke-width:1.5;stroke-linecap:round}
+
+.waypoint{position:absolute;left:var(--wx);top:var(--wy);translate:-50% 0;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:0;color:#fff6df;pointer-events:auto;isolation:isolate;text-align:center;width:max-content;font-size:clamp(1.16rem,min(1.65vw,3.05svh),2.4rem)}
+.w0{--wx:52.7%;--wy:83.4%}
+.w1{--wx:73.3%;--wy:79.1%}
+.w2{--wx:89.6%;--wy:48%}
+.waypoint:before{content:"";position:absolute;inset:-2.9em -2.45em -1.55em;pointer-events:none;z-index:-1;background:radial-gradient(ellipse,#00100dde 6%,#03131291 39%,transparent 72%)}
+.sigil{width:3.22em;height:3.22em;margin-top:-1.61em;filter:drop-shadow(0 1px 3px #051110) drop-shadow(0 2px 7px #6acbb847);color:#f8d28e;transition:transform .55s var(--swoop),filter .4s}
+.sigil svg{width:100%;height:100%;overflow:visible;animation:sigilHover 5.7s ease-in-out infinite alternate}
+.w1 .sigil svg{animation-delay:-2s}.w2 .sigil svg{animation-delay:-4s}
+.etch{color:#fff1c9}
+.frame{transform-origin:center center;transition:transform .87s var(--swoop)}
+.forestCaption{font:700 1em/1.22 var(--wood);letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:.05em;margin:.26em -.08em 0 0;text-shadow:0 1px 4px #001210,0 0 10px #041511,0 0 13px #000;transition:transform .45s var(--swoop)}
+.forestCaption i{font:italic 400 .8em/1.1 Leaf,serif;letter-spacing:.045em;color:#fad995}
+.waypoint:is(:hover,:focus-visible) .frame{transform:rotate(90deg)}
+.waypoint:is(:hover,:focus-visible) .sigil{transform:scale(1.17) translateY(-5%);filter:drop-shadow(0 0 5px #eb9232) drop-shadow(0 0 19px #f8d786)}
+.waypoint:is(:hover,:focus-visible) .forestCaption{transform:translateY(.22em);color:#ffe0a0}
+@keyframes sigilHover{0%{transform:translateY(-5%)}100%{transform:translateY(5%)}}
+#forestPalette,.beyond{position:absolute;z-index:4;display:flex;align-items:center;gap:13px;bottom:5%;left:var(--left);font:700 clamp(.82rem,1.02vw,1.28rem)/1.4 var(--wood);letter-spacing:.16em;color:var(--ivory);min-height:44px;transition:color .35s}
+.gemstones{display:flex;align-items:center;gap:.65em;margin-right:.62em}
+.gemstones b{display:block;background:var(--tone);width:1em;aspect-ratio:1;rotate:45deg;outline:1px solid #ead7aaaa;outline-offset:1px;transition:translate .35s var(--swoop)}
+.gemstones b:nth-child(2n){transition-delay:.08s}
+.gemstones b:nth-child(3){transition-delay:.16s}
+#forestPalette:hover b{translate:0 -5px}
+.beyond{left:38.8%;bottom:2%;flex-direction:column;gap:8px;translate:-50% 0;letter-spacing:.26em}
+.beyond svg{color:#edc377;animation:under 2.6s ease-in-out infinite}
+@keyframes under{50%{translate:0 6px}}
+
+/* The artwork crops differently on portrait screens. Keep the stag in view. */
+@media(min-width:761px) and (max-aspect-ratio:14/10){
+ #tree{object-position:42% 50%}
+ .groveCopy{top:44%}
+ .wordmark{font-size:9.65vw}
+ .w2{--wx:88%;--wy:47%}
+ .groveActions{gap:1.6vw}
+ .intoGrove{font-size:1rem;padding-inline:1.08em;gap:.45em}
+ .beyond{left:41%}
+}
+@media(max-width:1000px){
+ .head .brand{font-size:1.1rem}
+ #nav .navText{flex-direction:row-reverse;justify-content:space-between;min-width:100%}
+ #nav .navEn{text-align:right;font-size:1.2rem}
+ #nav #explore .navText{min-width:auto}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #grove{min-height:680px;--left:6%}
+ .head .brand{font-size:clamp(.85rem,3.87vw,1.4rem);letter-spacing:.022em}
+ .brand img{width:2em;margin-right:.34em}
+ .woodland{height:61%;mask-image:linear-gradient(#000 72%,#000c 81%,transparent)}
+ #tree{object-position:51% 50%}
+ .woodland:before{display:none}
+ .woodland:after{background:linear-gradient(#020a0bd4 0%,#0001 20%,transparent 56%,#01130f1f 69%,#061411cc 96%),radial-gradient(ellipse 83% 72% at 58% 45%,transparent 54%,#02120fb8)}
+ #grove{background:radial-gradient(ellipse at 50% 55%,#254034,#061714 45%,#061110 80%)}
+ .groveCopy{top:60.3%;left:50%;translate:-50% -50%;text-align:center}
+ .wordmark{font-size:min(17vw,8.1svh,6rem);margin:0 auto;padding-top:.21em}
+ .groveCopy p{font-size:clamp(.87rem,1.83svh,1.27rem);margin:2.1svh 0 0;letter-spacing:.17em}
+ .groveActions{margin:2svh 0 0 -.5em;gap:5vw;justify-content:center}
+ .intoGrove{font-size:clamp(.88rem,2svh,1.3rem);gap:.58em;padding-inline:1.18em;height:3.22em}
+ .intoGrove svg{width:1.45em}
+ #replayGrove{font-size:clamp(.85rem,1.8svh,1rem);gap:.4em}
+ #replayGrove svg{width:1.45em}
+ .w0{--wx:18%}.w1{--wx:50%}.w2{--wx:82%}
+ .waypoint{top:81.8%;font-size:clamp(.88rem,min(4vw,2svh),1.6rem)}
+ .waypoint .sigil{width:3em;height:3em;margin-top:-1.5em}
+ .waypoint:before{display:none}
+ .forestCaption i{font-size:.91em}
+ .thread{display:none}
+ .groveMap:before{content:"";position:absolute;left:8%;top:81.8%;width:84%;height:1px;background:linear-gradient(90deg,transparent,#efc4749e 32%,#efc4749e 68%,transparent);mask:repeating-linear-gradient(90deg,black,black 2px,transparent 2px,transparent 5px)}
+ #forestPalette,.beyond{bottom:1.6%;flex-direction:row;gap:.5em;font-size:clamp(.73rem,3vw,1rem);letter-spacing:.1em}
+ .gemstones b{width:.8em}
+ .gemstones{gap:.55em}
+ .beyond{left:auto;right:var(--left);translate:none}
+ .beyond svg{width:2em}
+}
+@media(max-width:350px){
+ .woodland{height:57.5%} #tree{object-position:49% 53%}
+ .head .brand{font-size:.78rem}
+ .head .brand img{width:1.8em}
+ .intoGrove{padding-inline:1em;font-size:.89rem}
+ #replayGrove{font-size:.83rem}
+ #forestPalette>svg{display:none}
+}
+@media(max-width:760px) and (min-aspect-ratio:3/4){
+ .woodland{height:65%}
+ .groveCopy{top:58%}
+}
+@media(max-height:680px) and (min-width:761px){
+ #grove{min-height:520px}
+ .wordmark{font-size:clamp(54px,12svh,80px)}
+ .groveCopy p{margin-top:16px}
+ .groveActions{margin-top:21px}
+ .waypoint{font-size:16px}
+}
+@media(min-aspect-ratio:23/10){
+ .woodland img#tree{object-position:30% 62%}
+}
+#prologue{inset:0;max-height:none;max-width:none;margin:0;width:100%;height:100%;background:transparent;border-radius:0;color:var(--ivory);box-shadow:none;border:0;overflow:hidden;animation:none;overscroll-behavior:contain}
+#prologue::backdrop{background:transparent;backdrop-filter:none}
+#prologue canvas{width:100%;height:100%;position:absolute;inset:0}
+#skipGrove{position:absolute;top:max(2.5vh,env(safe-area-inset-top));right:4%;height:48px;gap:11px;font:700 .91rem var(--wood);letter-spacing:.13em;color:#f7e6c5;text-shadow:0 2px 5px #000;padding:0 9px}
+#skipGrove:focus:not(:focus-visible){outline:none}
+#skipGrove:hover{color:#ffce7c}
+.openingWord{position:absolute;top:76%;left:0;right:0;display:grid;text-align:center;opacity:0;pointer-events:none}
+.openingWord b{font:700 clamp(1.75rem,min(5vw,6.7svh),7rem)/1.18 var(--gild);letter-spacing:.31em;text-indent:.31em;color:#fff6d8;text-shadow:0 0 40px #ffcd6e38}
+.openingWord small{display:flex;align-items:center;justify-content:center;gap:17px;font:700 clamp(1rem,2.25svh,2rem) var(--wood);color:#f3d194;letter-spacing:.5em;margin-top:.8em;text-indent:.5em}
+.openingWord small:before,.openingWord small:after{content:"";width:clamp(42px,7vw,120px);height:1px;background:linear-gradient(90deg,transparent,#be914b)}
+.openingWord small:after{transform:scaleX(-1)}
+@media(max-aspect-ratio:4/5){.openingWord{top:68%}}
+html:has(#prologue[open]){overflow:hidden;}
+.inBark .groveCopy,.inBark header,.inBark #forestPalette,.inBark .beyond,.inBark .groveMap{opacity:0}
+@keyframes fromInk{from{opacity:0;filter:blur(13px);transform:translateY(17px) scale(1.11)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes fromAir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes traceLine{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.revealed .groveCopy h1 span,.revealed .woodLatin{animation:fromInk 1.1s var(--swoop) backwards;animation-delay:var(--delay,0s)}
+.revealed .groveCopy h1 span:nth-child(2){--delay:.08s}
+.revealed .groveCopy h1 span:nth-child(3){--delay:.16s}
+.revealed .groveCopy h1 span:nth-child(4){--delay:.24s}
+.revealed .woodLatin{--delay:.32s}
+.revealed .twigs,.revealed .thread{animation:traceLine 1.35s .17s var(--swoop) backwards}
+.revealed .groveCopy p,.revealed .groveActions,.revealed .waypoint,.revealed #forestPalette,.revealed .beyond,.revealed header{animation:fromAir .88s .5s var(--swoop) backwards}
+.revealed header{animation-delay:.24s}
+.revealed .groveActions,.revealed .w1{animation-delay:.64s}
+.revealed .w2,.revealed #forestPalette,.revealed .beyond{animation-delay:.78s}
+.motionOff #grove *,.motionOff .forestDetail{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#grove *,.forestDetail,.revealed header{animation:none!important;transition:none!important}}
+
+/* Carry the leaf motif into the working tools without tinting user colours. */
+#skipGrove:focus-visible{outline:1px solid #e4d4a675;outline-offset:0;background:#163e302a}
+#skipGrove{font-size:.93rem}
+.groveCopy h1 span,.groveCopy p,.sigil,.waypoint,.groveActions{backface-visibility:hidden}
+#grove #embers{transition:opacity .55s}
+#grove #tree{will-change:transform}
+#grove .waypoint .sigil{isolation:isolate}
+#grove .waypoint .sigil:before{content:'';position:absolute;inset:2%;border:1px solid #edc7898c;border-radius:50%;z-index:-1;opacity:0;scale:.7;transition:opacity .5s,scale .65s var(--swoop)}
+#grove .waypoint:is(:focus-visible,:hover) .sigil:before{opacity:.7;scale:1.26}
+body:has(#prologue[open]) #grove #embers{opacity:0}
+.inBark #grove .sigil svg,.inBark .beyond svg{animation-play-state:paused}
+.inner .panel,.report-box,.empty,#collection .empty,details,.chat,dialog#modal{
+ background:linear-gradient(139deg,#132421f2,#0a1716f2);
+ border-color:#c5d0ae40
+}
+.panel label,.panel p,.report-box label,.sceneFoot p,.detailBody p{color:#d0d6cd}
+.inner .panel:not(.card) h2,.inner .report-box h3,.quick .brief b,.inner .card h3{font-family:var(--wood);font-weight:700;letter-spacing:.045em}
+.inner .panel:not(.card):before,.report-box:before{background:linear-gradient(90deg,#ffe3a7,transparent);width:25%}
+.report-box:focus-within{border-color:#e9c99684}
+#talk,.field,select,#hex,.intro .btn.outline,#labSample{background-color:#081513}
+#messages .welcome{background:radial-gradient(ellipse at 50% 37%,#7e9c7b23,transparent 75%)}
+#modal[open]::backdrop{background:#010d0ac9}
+.btn:not(.outline,.project){background-color:#f2e5c7}
+.btn:not(.outline,.project):hover,.intro .btn.outline:hover{background-color:var(--signal)}
+#stage{background:radial-gradient(ellipse 60% 78% at 77% 46%,var(--mist),transparent),linear-gradient(180deg,#061110,#0a1616 40%,#090e14)}
+#stage:not(.stopped) .fields{opacity:.34}
+#stage[data-mode="0"]{--accent:#9ce7d7;--fade:#9acee6;--mist:#10344264}
+#stage .lead .eyebrow{font-family:var(--gild);font-weight:700;color:var(--copper);letter-spacing:.085em}
+#stage .lead .bars{background:url(assets/mark.svg) center / contain no-repeat;width:1.8em;height:1.8em;transform:none}
+#stage .lead h1{color:#fff6df;-webkit-text-stroke:0}
+#stage .lead .secondLine i{background:var(--copper);rotate:45deg}
+#stage .lead p{color:#d0d6cd}
+#stage .heroActions .btn.xl:first-child{background:#edce92;color:#091712}
+#stage .heroActions .btn.xl:first-child:hover{background:#fff3d5}
+#stage .optical .orbitScale,#stage .optical .orbitFine{border-color:#e2c48842}
+#stage .cross{background:url(assets/mark.svg) center / contain no-repeat;width:22px;height:22px}
+#stage .switch .round,#stage .dustButton,#pins .pin{background-color:#061511d1}
+#stage .cross,#stage .orbitScale:before{opacity:.65}
+#artEnglish{color:#f1d497;font:italic 400 1rem/1.15 Leaf,serif;letter-spacing:.07em;text-transform:none}
+#artTitle{font-family:var(--wood)}
+#chapters a:before{border-color:#efe1b980}
+#chapters span{background:#081714fa;color:var(--ivory)}
+#chapters a[aria-current]:before,#chapters a:hover:before{box-shadow:0 0 15px #fac36575}
+#home .sectionHead .label{letter-spacing:.015em}
+#home .sectionHead h2{letter-spacing:.02em}
+#grove .groveMap .thread{mask-image:linear-gradient(90deg,transparent 40%,black 46%,black 95%,transparent 98%)}
+@media(max-width:760px){#stage .lead .bars{width:1.3em;height:1.3em}}
+@media(min-width:1001px) and (max-width:1150px){
+ .head .brand{font-size:1.08rem}
+ .head .navZh{font-size:.86rem}
+ .head .h-tools .project{padding-inline:12px}
+}
+@media(min-width:761px) and (max-aspect-ratio:14/10){
+ #grove .groveCopy{top:41%}
+ #grove .groveCopy p{margin-top:2.7vh}
+ #grove .groveActions{margin-top:3.35vh}
+}
+@media(min-width:761px) and (max-width:1000px) and (min-aspect-ratio:14/10){
+ #grove .intoGrove{font-size:.94rem;padding-inline:.94em;gap:.48em}
+ #grove .groveActions{gap:1.32vw}
+ #grove .groveCopy{top:44%}
+ #grove #replayGrove{font-size:.84rem}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #grove #tree{object-position:50% 50%}
+ #grove .groveCopy p{margin-top:max(16px,2.2svh)}
+ #grove .groveActions{margin-top:max(15px,2svh)}
+ #grove .forestCaption i{font-size:.95em}
+}
+@media(prefers-reduced-motion:reduce){#grove #embers{transition:none}}
+
